@@ -1,0 +1,78 @@
+{
+  "name": "zelnum",
+  "version": "0.1.1",
+  "description": "Official Node.js SDK for the ZelNum pay-as-you-go phone validation API — WhatsApp, Telegram, iMessage, RCS, VoIP and HLR checks",
+  "keywords": [
+    "zelnum",
+    "phone-verification",
+    "phone-validation",
+    "phone-number-lookup",
+    "email-verification",
+    "email-validation",
+    "whatsapp-checker",
+    "whatsapp-check",
+    "telegram-checker",
+    "imessage-checker",
+    "rcs-checker",
+    "voip-detection",
+    "voip-checker",
+    "hlr-lookup",
+    "carrier-lookup",
+    "line-type-detection",
+    "mcp-server",
+    "lead-validation",
+    "data-enrichment",
+    "fraud-prevention",
+    "api-client",
+    "sdk"
+  ],
+  "homepage": "https://zelnum.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zelnum/zelnum-node.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zelnum/zelnum-node/issues"
+  },
+  "author": "Zelnum <support@zelnum.com>",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test \"tests/**/*.test.mjs\"",
+    "check:dist": "node scripts/check-dist.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run check:dist"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}
