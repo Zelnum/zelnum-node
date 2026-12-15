@@ -15,6 +15,7 @@ import {
   ResultUnavailableError,
   ServerError,
   ValidationError,
+  VERSION,
   Zelnum,
   ZelnumError,
 } from "../dist/index.js";
@@ -58,7 +59,7 @@ test("listProducts sends the API key, user agent and accepted path", async () =>
       assert.equal(req.method, "GET");
       assert.equal(req.url, "/products");
       assert.equal(req.headers["x-api-key"], "test-key");
-      assert.equal(req.headers["user-agent"], "zelnum-node/0.1.0");
+      assert.equal(req.headers["user-agent"], `zelnum-node/${VERSION}`);
       assert.equal(req.headers["accept"], "application/json");
       json(res, 200, { data: [{ id: 1, slug: "wa-check" }] });
     },

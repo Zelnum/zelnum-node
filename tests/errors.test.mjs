@@ -50,7 +50,7 @@ test("every documented symbol is exported", () => {
 });
 
 test("constants carry the documented values", () => {
-  assert.equal(VERSION, "0.1.0");
+  assert.equal(VERSION, "0.1.1");
   assert.equal(DEFAULT_BASE_URL, "https://api.zelnum.com/api/v1");
   assert.deepEqual([...SERIES], ["phone", "email"]);
 });
